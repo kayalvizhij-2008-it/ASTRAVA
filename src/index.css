@@ -1,0 +1,187 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #070b14;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #dbe7f3;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+}
+
+button {
+  font: inherit;
+}
+
+canvas {
+  display: block;
+  outline: none;
+}
+
+.font-mono,
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10px;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(148, 178, 204, 0.78);
+}
+
+.glass {
+  background: linear-gradient(158deg, rgba(15, 23, 42, 0.86), rgba(7, 11, 20, 0.8));
+  border: 1px solid rgba(0, 245, 212, 0.14);
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+}
+
+.glass-soft {
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(148, 178, 204, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hud-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 245, 212, 0.28) transparent;
+}
+.hud-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+.hud-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.hud-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 245, 212, 0.26);
+  border-radius: 999px;
+}
+
+.hud-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.hud-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 178, 204, 0.22);
+}
+.hud-range::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 178, 204, 0.22);
+}
+.hud-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #00f5d4;
+  border: 2px solid #06212a;
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.65);
+}
+.hud-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #00f5d4;
+  border: 2px solid #06212a;
+  box-shadow: 0 0 10px rgba(0, 245, 212, 0.65);
+}
+.hud-range.range-alert::-webkit-slider-thumb {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+}
+.hud-range.range-alert::-moz-range-thumb {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
+}
+.hud-range.range-warn::-webkit-slider-thumb {
+  background: #f59e0b;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+}
+.hud-range.range-warn::-moz-range-thumb {
+  background: #f59e0b;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+}
+
+.vignette {
+  background:
+    radial-gradient(120% 90% at 50% 42%, transparent 48%, rgba(3, 6, 12, 0.55) 100%),
+    linear-gradient(to bottom, rgba(3, 6, 12, 0.35), transparent 16%, transparent 82%, rgba(3, 6, 12, 0.5));
+}
+
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.5;
+  border-radius: inherit;
+}
+
+.byte-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  padding: 3px 0 2px;
+  background: rgba(2, 6, 14, 0.72);
+  border: 1px solid rgba(148, 178, 204, 0.12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  line-height: 1.1;
+}
+
+.split-divider {
+  background: linear-gradient(to bottom, transparent, rgba(0, 245, 212, 0.55), transparent);
+  box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);
+}
+
+/* Compact screens: HUD panels sit closer to the edges. */
+@media (max-width: 1024px) {
+  .hud-panel-width {
+    width: 280px;
+  }
+}
+@media (max-width: 760px) {
+  .hud-panel-width {
+    width: calc(100vw - 24px);
+  }
+}
