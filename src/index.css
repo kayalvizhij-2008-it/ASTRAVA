@@ -3,25 +3,37 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
+  --bg-canvas: #ffffff;
+  --bg-tint: #faf8fc;
+  --eggplant-deep: #2d0a4e;
+  --eggplant: #3b0d5e;
+  --ink-title: #1e0735;
+  --ink-body: #5b4b6b;
+  --pink: #ec4899;
+  --pink-deep: #db2777;
+  --orange: #f97316;
+  --orange-deep: #ea580c;
+  --signature-gradient: linear-gradient(135deg, #3b0d5e 0%, #ec4899 55%, #f97316 100%);
 }
 
 html,
 body,
 #root {
   width: 100%;
-  height: 100%;
+  min-height: 100%;
   margin: 0;
-  overflow: hidden;
-  background: #070b14;
+  background: #ffffff;
+  color: #1e0735;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: ui-sans-serif, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: #dbe7f3;
+  font-family: 'Inter', ui-sans-serif, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #5b4b6b;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  user-select: none;
+  overflow-x: hidden;
 }
 
 button {
@@ -38,35 +50,47 @@ canvas {
   font-variant-numeric: tabular-nums;
 }
 
+.signature-gradient {
+  background: linear-gradient(135deg, #3b0d5e 0%, #ec4899 55%, #f97316 100%);
+}
+
+.signature-text {
+  background: linear-gradient(135deg, #3b0d5e 0%, #ec4899 55%, #f97316 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .hud-label {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 10px;
   line-height: 1.2;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(148, 178, 204, 0.78);
+  color: rgba(59, 13, 94, 0.72);
 }
 
 .glass {
-  background: linear-gradient(158deg, rgba(15, 23, 42, 0.86), rgba(7, 11, 20, 0.8));
-  border: 1px solid rgba(0, 245, 212, 0.14);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(59, 13, 94, 0.12);
   box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.5),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    0 18px 42px rgba(45, 10, 78, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
   backdrop-filter: blur(14px) saturate(130%);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
 }
 
 .glass-soft {
-  background: rgba(15, 23, 42, 0.62);
-  border: 1px solid rgba(148, 178, 204, 0.12);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(59, 13, 94, 0.12);
+  box-shadow: 0 8px 24px rgba(45, 10, 78, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .hud-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0, 245, 212, 0.28) transparent;
+  scrollbar-color: rgba(59, 13, 94, 0.25) transparent;
 }
 .hud-scroll::-webkit-scrollbar {
   width: 5px;
@@ -76,7 +100,7 @@ canvas {
   background: transparent;
 }
 .hud-scroll::-webkit-scrollbar-thumb {
-  background: rgba(0, 245, 212, 0.26);
+  background: rgba(59, 13, 94, 0.25);
   border-radius: 999px;
 }
 
@@ -91,97 +115,50 @@ canvas {
 .hud-range::-webkit-slider-runnable-track {
   height: 4px;
   border-radius: 999px;
-  background: rgba(148, 178, 204, 0.22);
+  background: rgba(59, 13, 94, 0.18);
 }
 .hud-range::-moz-range-track {
   height: 4px;
   border-radius: 999px;
-  background: rgba(148, 178, 204, 0.22);
+  background: rgba(59, 13, 94, 0.18);
 }
 .hud-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  margin-top: -5px;
   width: 14px;
   height: 14px;
+  margin-top: -5px;
   border-radius: 999px;
-  background: #00f5d4;
-  border: 2px solid #06212a;
-  box-shadow: 0 0 10px rgba(0, 245, 212, 0.65);
-}
-.hud-range::-moz-range-thumb {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  background: #00f5d4;
-  border: 2px solid #06212a;
-  box-shadow: 0 0 10px rgba(0, 245, 212, 0.65);
-}
-.hud-range.range-alert::-webkit-slider-thumb {
-  background: #ef4444;
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
-}
-.hud-range.range-alert::-moz-range-thumb {
-  background: #ef4444;
-  box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);
-}
-.hud-range.range-warn::-webkit-slider-thumb {
-  background: #f59e0b;
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
-}
-.hud-range.range-warn::-moz-range-thumb {
-  background: #f59e0b;
-  box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+  background: linear-gradient(135deg, #3b0d5e, #ec4899);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(45, 10, 78, 0.28);
 }
 
-.vignette {
-  background:
-    radial-gradient(120% 90% at 50% 42%, transparent 48%, rgba(3, 6, 12, 0.55) 100%),
-    linear-gradient(to bottom, rgba(3, 6, 12, 0.35), transparent 16%, transparent 82%, rgba(3, 6, 12, 0.5));
+/* 3D Flip Card Utilities */
+.flip-perspective {
+  perspective: 1200px;
 }
-
-.scanlines::after {
-  content: '';
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-card:hover .flip-inner,
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+.flip-face {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    to bottom,
-    rgba(255, 255, 255, 0.02) 0px,
-    rgba(255, 255, 255, 0.02) 1px,
-    transparent 1px,
-    transparent 3px
-  );
-  opacity: 0.5;
-  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
-
-.byte-cell {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-radius: 5px;
-  padding: 3px 0 2px;
-  background: rgba(2, 6, 14, 0.72);
-  border: 1px solid rgba(148, 178, 204, 0.12);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  line-height: 1.1;
+.flip-back {
+  transform: rotateY(180deg);
 }
 
 .split-divider {
-  background: linear-gradient(to bottom, transparent, rgba(0, 245, 212, 0.55), transparent);
-  box-shadow: 0 0 18px rgba(0, 245, 212, 0.35);
-}
-
-/* Compact screens: HUD panels sit closer to the edges. */
-@media (max-width: 1024px) {
-  .hud-panel-width {
-    width: 280px;
-  }
-}
-@media (max-width: 760px) {
-  .hud-panel-width {
-    width: calc(100vw - 24px);
-  }
+  background: linear-gradient(to bottom, transparent, rgba(59, 13, 94, 0.25) 15%, rgba(236, 72, 153, 0.4) 50%, rgba(59, 13, 94, 0.25) 85%, transparent);
 }
