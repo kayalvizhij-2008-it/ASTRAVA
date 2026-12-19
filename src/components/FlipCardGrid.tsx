@@ -107,7 +107,7 @@ export default function FlipCardGrid() {
                 </div>
                 <div>
                   <h3 className="text-lg font-bold tracking-tight text-[#1E0735]">{card.title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-[#5B4B6B]">{card.subtitle}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-[#374151]">{card.subtitle}</p>
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#3B0D5E]/60">
                   Hover or tap for math →

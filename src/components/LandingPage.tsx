@@ -63,7 +63,7 @@ export default function LandingPage({ onLaunchTwin }: LandingPageProps) {
             </div>
           </a>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[#5B4B6B] md:flex">
+          <nav className="hidden items-center gap-7 text-sm font-medium text-[#374151] md:flex">
             <a href="#overview" className="transition-colors hover:text-[#2D0A4E]">
               Overview
             </a>
@@ -107,7 +107,7 @@ export default function LandingPage({ onLaunchTwin }: LandingPageProps) {
               <span className="signature-text">Physics Guides the Convoy Home.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#5B4B6B] sm:text-lg">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-[#374151] sm:text-lg">
               Zero-GPS, Zero-Cellular 3D Tactical Digital Twin powered by Extended Kalman Filter
               inertial fusion, Mahalanobis spoofing defense, and 24-byte radio sync.
             </p>
@@ -132,15 +132,15 @@ export default function LandingPage({ onLaunchTwin }: LandingPageProps) {
             <div className="mt-8 grid max-w-lg grid-cols-3 gap-3">
               <div className="glass-soft rounded-xl px-3.5 py-3">
                 <div className="font-mono text-xs font-bold text-[#2D0A4E]">₹0</div>
-                <div className="mt-0.5 text-[11px] text-[#5B4B6B]">Hardware Cost</div>
+                <div className="mt-0.5 text-[11px] text-[#374151]">Hardware Cost</div>
               </div>
               <div className="glass-soft rounded-xl px-3.5 py-3">
                 <div className="font-mono text-xs font-bold text-[#DB2777]">24 Bytes</div>
-                <div className="mt-0.5 text-[11px] text-[#5B4B6B]">Per Radio Packet</div>
+                <div className="mt-0.5 text-[11px] text-[#374151]">Per Radio Packet</div>
               </div>
               <div className="glass-soft rounded-xl px-3.5 py-3">
                 <div className="font-mono text-xs font-bold text-[#EA580C]">&lt; 100ms</div>
-                <div className="mt-0.5 text-[11px] text-[#5B4B6B]">Spoof Lockout</div>
+                <div className="mt-0.5 text-[11px] text-[#374151]">Spoof Lockout</div>
               </div>
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function LandingPage({ onLaunchTwin }: LandingPageProps) {
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#1E0735] sm:text-4xl">
             Six-Layer Pure-Software Survival Stack
           </h2>
-          <p className="mt-2.5 text-base text-[#5B4B6B]">
+          <p className="mt-2.5 text-base text-[#374151]">
             Hover or tap any capability card to inspect the underlying state-estimation math and
             tactical telemetry specs.
           </p>
@@ -212,7 +212,7 @@ export default function LandingPage({ onLaunchTwin }: LandingPageProps) {
           <div className="overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
-                <tr className="border-b border-[#3B0D5E]/15 font-mono text-[11px] uppercase tracking-wider text-[#5B4B6B]">
+                <tr className="border-b border-[#3B0D5E]/15 font-mono text-[11px] uppercase tracking-wider text-[#374151]">
                   <th className="py-3 pr-4">Capability</th>
                   <th className="px-4 py-3">Google / Offline Maps</th>
                   <th className="px-4 py-3">Standard Fleet GPS</th>
@@ -230,7 +230,7 @@ export default function LandingPage({ onLaunchTwin }: LandingPageProps) {
                       <td
                         key={i}
                         className={`px-4 py-3.5 ${
-                          i === 3 ? 'bg-[#3B0D5E]/5 font-semibold text-[#2D0A4E]' : 'text-[#5B4B6B]'
+                          i === 3 ? 'bg-[#3B0D5E]/5 font-semibold text-[#2D0A4E]' : 'text-[#374151]'
                         }`}
                       >
                         {val === true ? (
@@ -238,7 +238,7 @@ export default function LandingPage({ onLaunchTwin }: LandingPageProps) {
                             className={`h-5 w-5 ${i === 3 ? 'text-[#EC4899]' : 'text-emerald-600'}`}
                           />
                         ) : val === false ? (
-                          <XCircle className="h-5 w-5 text-slate-300" />
+                          <XCircle className="h-5 w-5 text-gray-500" />
                         ) : (
                           <span>{val}</span>
                         )}
@@ -254,7 +254,7 @@ export default function LandingPage({ onLaunchTwin }: LandingPageProps) {
 
       {/* Footer */}
       <footer className="border-t border-[#3B0D5E]/10 bg-white/70 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-[#5B4B6B] sm:flex-row sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 text-xs text-[#374151] sm:flex-row sm:px-6 lg:px-8">
           <div className="flex items-center gap-2 font-semibold text-[#2D0A4E]">
             <ShieldCheck className="h-4 w-4 text-[#EC4899]" />
             ASTRAVA — Zero-GPS Tactical Digital Twin · Innerve 11.0 (AIT Pune)

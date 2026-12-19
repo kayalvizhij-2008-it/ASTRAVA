@@ -129,7 +129,7 @@ export default function MissionTimeline() {
                     </span>
                   </div>
                   <h3 className="mt-2 text-lg font-bold text-[#1E0735]">{item.title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-[#5B4B6B]">{item.description}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-[#374151]">{item.description}</p>
                 </div>
               </div>
             </div>
