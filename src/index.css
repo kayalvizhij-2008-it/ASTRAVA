@@ -67,7 +67,8 @@ canvas {
   line-height: 1.2;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(59, 13, 94, 0.72);
+  color: #111827;
+  font-weight: 600;
 }
 
 .glass {

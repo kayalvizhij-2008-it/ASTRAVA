@@ -65,12 +65,12 @@ function fmtClockTenths(t: number): string {
 function SectionTitle({ icon, title, right }: { icon: ReactNode; title: string; right?: string }) {
   return (
     <div className="mb-1.5 flex items-center justify-between gap-2">
-      <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-100">
+      <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.14em] text-black">
         <span className="text-astra">{icon}</span>
         {title}
       </span>
       {right && (
-        <span className="shrink-0 font-mono text-[8.5px] tracking-[0.1em] text-slate-500">{right}</span>
+        <span className="shrink-0 font-mono text-[8.5px] tracking-[0.1em] text-black">{right}</span>
       )}
     </div>
   );
@@ -114,7 +114,7 @@ function ToolButton({
       className={`flex items-center gap-1.5 rounded-lg border px-2 py-1.5 font-mono text-[9.5px] font-semibold tracking-[0.1em] transition active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-35 ${
         active
           ? activeCls
-          : 'border-slate-700/70 bg-slate-950/40 text-slate-300 hover:border-slate-500 hover:text-white'
+          : 'border-slate-700/70 bg-slate-950/40 text-black hover:border-slate-500 hover:text-black'
       }`}
     >
       {icon}
@@ -142,8 +142,8 @@ function TopBar({ snap, brushRadius }: { snap: SimSnapshot; brushRadius: number 
           <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-astra shadow-[0_0_8px_#00f5d4]" />
         </div>
         <div className="leading-none">
-          <div className="text-[15px] font-semibold tracking-[0.3em] text-white">ASTRAVA</div>
-          <div className="mt-1 hidden font-mono text-[8.5px] tracking-[0.18em] text-slate-400 xl:block">
+          <div className="text-[15px] font-semibold tracking-[0.3em] text-black">ASTRAVA</div>
+          <div className="mt-1 hidden font-mono text-[8.5px] tracking-[0.18em] text-black xl:block">
             GPS-DENIED CONVOY COMMAND
           </div>
         </div>
@@ -154,16 +154,16 @@ function TopBar({ snap, brushRadius }: { snap: SimSnapshot; brushRadius: number 
         <Clock size={13} className="text-astra" />
         <div>
           <div className="hud-label">MISSION CLOCK · LAP {snap.lap + 1}</div>
-          <div className="font-mono text-[15px] font-semibold leading-none tracking-wider text-slate-100">
+          <div className="font-mono text-[15px] font-semibold leading-none tracking-wider text-black">
             T+{fmtClock(snap.missionTime)}
-            <span className="text-[10px] text-slate-400">.{fmtClockTenths(snap.missionTime)}</span>
+            <span className="text-[10px] text-black">.{fmtClockTenths(snap.missionTime)}</span>
           </div>
         </div>
       </div>
 
       {/* Route progress */}
       <div className="hidden min-w-[110px] max-w-[190px] flex-1 xl:block">
-        <div className="flex justify-between font-mono text-[8.5px] tracking-[0.12em] text-slate-400">
+        <div className="flex justify-between font-mono text-[8.5px] tracking-[0.12em] text-black">
           <span>PASS ROUTE</span>
           <span className="text-astra">{Math.round(snap.routeProgress * 100)}%</span>
         </div>
@@ -193,7 +193,7 @@ function TopBar({ snap, brushRadius }: { snap: SimSnapshot; brushRadius: number 
             const sel = snap.selectedVehicle;
             simulation.addJammer(sel.truthPos.x, sel.truthPos.z, brushRadius);
           }}
-          className={`${topBtn} border-alert/50 bg-alert/10 text-red-200 hover:bg-alert/20`}
+          className={`${topBtn} border-alert/50 bg-alert/10 text-red-700 hover:bg-alert/20`}
           title="Deploy an EW denial dome centred on the selected vehicle"
         >
           <Radar size={13} /> DROP JAMMER
@@ -203,8 +203,8 @@ function TopBar({ snap, brushRadius }: { snap: SimSnapshot; brushRadius: number 
           onClick={() => simulation.injectSpoof()}
           className={`${topBtn} ${
             anySpoof
-              ? 'animate-pulseAlert border-alert bg-alert/25 text-white'
-              : 'border-warn/50 bg-warn/10 text-amber-200 hover:bg-warn/20'
+              ? 'animate-pulseAlert border-alert bg-alert/25 text-black'
+              : 'border-warn/50 bg-warn/10 text-amber-800 hover:bg-warn/20'
           }`}
           title="Inject a GPS spoof: teleport the raw GPS ghost 1.5–2 km into a cliff"
         >
@@ -213,7 +213,7 @@ function TopBar({ snap, brushRadius }: { snap: SimSnapshot; brushRadius: number 
         <button
           type="button"
           onClick={() => simulation.reset()}
-          className={`${topBtn} border-slate-600/70 bg-slate-900/60 text-slate-200 hover:border-slate-400 hover:text-white`}
+          className={`${topBtn} border-slate-600/70 bg-slate-900/60 text-black hover:border-slate-400 hover:text-black`}
           title="Reset mission"
         >
           <RotateCcw size={13} /> RESET
@@ -246,9 +246,9 @@ function AlertStack({ alerts }: { alerts: Alert[] }) {
           }`}
         >
           {a.type === 'gap' ? (
-            <AlertTriangle size={16} className="shrink-0 text-amber-300" />
+            <AlertTriangle size={16} className="shrink-0 text-amber-800" />
           ) : (
-            <ShieldAlert size={16} className="shrink-0 text-red-300" />
+            <ShieldAlert size={16} className="shrink-0 text-red-700" />
           )}
           <div className="min-w-0">
             <div className="font-mono text-[11px] font-bold tracking-[0.14em]">{a.title}</div>
@@ -277,10 +277,10 @@ function Stat({
 }) {
   return (
     <div className="min-w-0">
-      <div className="font-mono text-[8px] tracking-[0.1em] text-slate-500">{label}</div>
-      <div className={`truncate font-mono text-[12px] font-semibold ${warn ? 'text-amber-300' : 'text-slate-100'}`}>
+      <div className="font-mono text-[8px] tracking-[0.1em] text-black">{label}</div>
+      <div className={`truncate font-mono text-[12px] font-semibold ${warn ? 'text-amber-800' : 'text-black'}`}>
         {value}
-        {unit && <span className="ml-0.5 text-[8.5px] font-normal text-slate-500">{unit}</span>}
+        {unit && <span className="ml-0.5 text-[8.5px] font-normal text-black">{unit}</span>}
       </div>
     </div>
   );
@@ -298,10 +298,10 @@ function VehicleCard({ v, selected }: { v: VehicleSnapshot; selected: boolean })
     v.gpsStatus === 'LOCK'
       ? 'border-astra/40 bg-astra/10 text-astra'
       : v.gpsStatus === 'JAMMED'
-        ? 'border-alert/60 bg-alert/15 text-red-200'
+        ? 'border-alert/60 bg-alert/15 text-red-700'
         : 'border-alert bg-alert/25 text-red-100 animate-blink';
   const statusText =
-    v.gpsStatus === 'LOCK' ? 'text-astra/80' : v.gpsStatus === 'JAMMED' ? 'text-red-300' : 'animate-blink text-red-200';
+    v.gpsStatus === 'LOCK' ? 'text-astra/80' : v.gpsStatus === 'JAMMED' ? 'text-red-700' : 'animate-blink text-red-700';
 
   return (
     <button
@@ -317,11 +317,11 @@ function VehicleCard({ v, selected }: { v: VehicleSnapshot; selected: boolean })
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-1.5">
-          <span className={selected ? 'text-astra' : 'text-slate-400'}>{roleIcon(v.role)}</span>
-          <span className="font-mono text-[11.5px] font-semibold tracking-[0.08em] text-slate-100">
+          <span className={selected ? 'text-astra' : 'text-black'}>{roleIcon(v.role)}</span>
+          <span className="font-mono text-[11.5px] font-semibold tracking-[0.08em] text-black">
             {v.callsign}
           </span>
-          <span className="font-mono text-[8px] tracking-wider text-slate-500">
+          <span className="font-mono text-[8px] tracking-wider text-black">
             N{v.nodeId}
           </span>
         </div>
@@ -351,7 +351,7 @@ function VehicleCard({ v, selected }: { v: VehicleSnapshot; selected: boolean })
       </div>
 
       {v.brokenLink && (
-        <div className="mt-1.5 flex items-center justify-between rounded-md border border-warn/50 bg-warn/10 px-1.5 py-1 font-mono text-[8.5px] tracking-[0.06em] text-amber-200">
+        <div className="mt-1.5 flex items-center justify-between rounded-md border border-warn/50 bg-warn/10 px-1.5 py-1 font-mono text-[8.5px] tracking-[0.06em] text-amber-800">
           <span className="flex items-center gap-1">
             <AlertTriangle size={10} /> CONVOY GAP BREAK
           </span>
@@ -360,21 +360,21 @@ function VehicleCard({ v, selected }: { v: VehicleSnapshot; selected: boolean })
       )}
 
       {selected && (
-        <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-md border border-slate-700/50 bg-slate-950/55 px-1.5 py-1 font-mono text-[8px] text-slate-500">
+        <div className="mt-1.5 grid grid-cols-4 gap-1 rounded-md border border-slate-700/50 bg-slate-950/55 px-1.5 py-1 font-mono text-[8px] text-black">
           <span>
-            RAW <b className="text-red-300">{Math.round(v.rawDrift)}m</b>
+            RAW <b className="text-red-700">{Math.round(v.rawDrift)}m</b>
           </span>
           <span>
             σ{' '}
-            <b className={v.sigmaValid ? (v.sigma > 18 ? 'text-red-300' : 'text-astra') : 'text-slate-500'}>
+            <b className={v.sigmaValid ? (v.sigma > 18 ? 'text-red-700' : 'text-astra') : 'text-black'}>
               {v.sigmaValid ? v.sigma.toFixed(1) : '—'}
             </b>
           </span>
           <span>
-            ZUPT <b className={v.zuptActive ? 'text-astra' : 'text-slate-500'}>{v.zuptActive ? 'ON' : 'STBY'}</b>
+            ZUPT <b className={v.zuptActive ? 'text-astra' : 'text-black'}>{v.zuptActive ? 'ON' : 'STBY'}</b>
           </span>
           <span>
-            NHC <b className={v.nhcActive ? 'text-astra' : 'text-slate-500'}>{v.nhcActive ? 'ON' : 'OFF'}</b>
+            NHC <b className={v.nhcActive ? 'text-astra' : 'text-black'}>{v.nhcActive ? 'ON' : 'OFF'}</b>
           </span>
         </div>
       )}
@@ -418,7 +418,7 @@ function ConvoyPanel({
         <div className="flex items-center gap-2">
           <Truck size={15} className="text-astra" />
           <div>
-            <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-100">
+            <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-black">
               CONVOY TELEMETRY
             </div>
             <div className="hud-label mt-0.5">5 NODES · OFFLINE MESH · CLICK TO FOCUS</div>
@@ -427,7 +427,7 @@ function ConvoyPanel({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-md p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+          className="rounded-md p-1 text-black transition hover:bg-slate-800 hover:text-black"
           title="Collapse convoy panel"
         >
           <ChevronLeft size={15} />
@@ -448,24 +448,24 @@ function ConvoyPanel({
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-amber-200">
+              <span className="flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.12em] text-amber-800">
                 <Smartphone size={12} /> LIVE PHONE IMU
               </span>
               <span
                 className={`font-mono text-[8.5px] tracking-wider ${
-                  snap.liveImuStatus === 'LIVE' ? 'text-astra' : 'text-amber-300'
+                  snap.liveImuStatus === 'LIVE' ? 'text-astra' : 'text-amber-800'
                 }`}
               >
                 {snap.liveImuStatus}
               </span>
             </div>
-            <div className="mt-1.5 grid grid-cols-4 gap-1 font-mono text-[9px] text-slate-300">
+            <div className="mt-1.5 grid grid-cols-4 gap-1 font-mono text-[9px] text-black">
               <span>γ {snap.liveImuData.gamma.toFixed(0)}°</span>
               <span>β {snap.liveImuData.beta.toFixed(0)}°</span>
               <span>Ay {snap.liveImuData.accelY.toFixed(1)}</span>
               <span>Ax {snap.liveImuData.accelX.toFixed(1)}</span>
             </div>
-            <div className="mt-1 font-mono text-[8.5px] leading-snug text-slate-400">
+            <div className="mt-1 font-mono text-[8.5px] leading-snug text-black">
               Tilt left/right to steer the lead scout. Move the phone forward/back to change speed.
             </div>
           </div>
@@ -480,16 +480,16 @@ function ConvoyPanel({
           className={`flex w-full items-center justify-center gap-1.5 rounded-lg border px-2 py-1.5 font-mono text-[9.5px] font-semibold tracking-[0.1em] transition ${
             snap.gapTestActive
               ? 'animate-pulse border-warn/70 bg-warn/15 text-amber-100'
-              : 'border-warn/40 bg-warn/[0.06] text-amber-200 hover:bg-warn/15'
+              : 'border-warn/40 bg-warn/[0.06] text-amber-800 hover:bg-warn/15'
           }`}
         >
           <MoveUpRight size={12} />
           {snap.gapTestActive ? 'GAP DRILL ACTIVE · TAIL FALLING BACK' : 'INJECT GAP TEST'}
         </button>
         <div>
-          <div className="flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-slate-400">
+          <div className="flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-black">
             <span>GAP LIMIT</span>
-            <span className="font-semibold text-amber-300">{snap.gapThreshold} m</span>
+            <span className="font-semibold text-amber-800">{snap.gapThreshold} m</span>
           </div>
           <input
             type="range"
@@ -529,7 +529,7 @@ function JammerSection({
         className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 font-mono text-[9.5px] font-semibold tracking-[0.1em] transition ${
           snap.jammerMode
             ? 'border-alert bg-alert/20 text-red-50 shadow-alert'
-            : 'border-alert/40 bg-alert/[0.06] text-red-200 hover:bg-alert/15'
+            : 'border-alert/40 bg-alert/[0.06] text-red-700 hover:bg-alert/15'
         }`}
       >
         <span className="flex items-center gap-1.5">
@@ -538,7 +538,7 @@ function JammerSection({
         </span>
         <span
           className={`rounded px-1.5 py-0.5 text-[8px] ${
-            snap.jammerMode ? 'bg-alert/40 text-white' : 'bg-slate-800 text-slate-400'
+            snap.jammerMode ? 'bg-alert/40 text-black' : 'bg-slate-800 text-black'
           }`}
         >
           {snap.jammerMode ? 'ON' : 'OFF'}
@@ -546,9 +546,9 @@ function JammerSection({
       </button>
 
       <div>
-        <div className="flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-slate-400">
+        <div className="flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-black">
           <span>BRUSH RADIUS</span>
-          <span className="font-semibold text-red-200">{brushRadius} m</span>
+          <span className="font-semibold text-red-700">{brushRadius} m</span>
         </div>
         <input
           type="range"
@@ -560,7 +560,7 @@ function JammerSection({
           className="hud-range range-alert"
           aria-label="Jammer brush radius"
         />
-        <div className="flex justify-between font-mono text-[8px] text-slate-500">
+        <div className="flex justify-between font-mono text-[8px] text-black">
           <span>500 m</span>
           <span>1.5 km</span>
           <span>3 km</span>
@@ -579,7 +579,7 @@ function JammerSection({
                 className={`rounded-md border px-1.5 py-1 font-mono text-[8.5px] tracking-wider transition ${
                   active
                     ? 'border-alert bg-alert/20 text-red-50'
-                    : 'border-slate-700 bg-slate-950/50 text-slate-300 hover:border-alert/50'
+                    : 'border-slate-700 bg-slate-950/50 text-black hover:border-alert/50'
                 }`}
               >
                 DOME {idx + 1} · {Math.round(j.radius)}m
@@ -592,22 +592,22 @@ function JammerSection({
       {jam && (
         <div className="space-y-2 rounded-lg border border-alert/40 bg-red-950/20 p-2">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[8.5px] tracking-[0.08em] text-red-200">
+            <span className="font-mono text-[8.5px] tracking-[0.08em] text-red-700">
               SELECTED DOME · GRID {Math.round(jam.x)} / {Math.round(jam.z)}
             </span>
             <button
               type="button"
               onClick={() => simulation.removeJammer(jam.id)}
-              className="rounded-md border border-alert/50 p-1 text-red-200 transition hover:bg-alert/25"
+              className="rounded-md border border-alert/50 p-1 text-red-700 transition hover:bg-alert/25"
               title="Remove selected dome"
             >
               <Trash2 size={12} />
             </button>
           </div>
           <div>
-            <div className="flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-slate-400">
+            <div className="flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-black">
               <span>DOME RADIUS</span>
-              <span className="font-semibold text-red-200">{Math.round(jam.radius)} m</span>
+              <span className="font-semibold text-red-700">{Math.round(jam.radius)} m</span>
             </div>
             <input
               type="range"
@@ -623,7 +623,7 @@ function JammerSection({
           <button
             type="button"
             onClick={() => simulation.clearJammers()}
-            className="w-full rounded-md border border-slate-600/60 py-1 font-mono text-[8.5px] tracking-[0.12em] text-slate-300 transition hover:border-alert/60 hover:text-red-200"
+            className="w-full rounded-md border border-slate-600/60 py-1 font-mono text-[8.5px] tracking-[0.12em] text-black transition hover:border-alert/60 hover:text-red-700"
           >
             CLEAR ALL DOMES
           </button>
@@ -631,7 +631,7 @@ function JammerSection({
       )}
 
       {snap.jammers.length === 0 && (
-        <div className="font-mono text-[8.5px] leading-snug text-slate-500">
+        <div className="font-mono text-[8.5px] leading-snug text-black">
           No EW domes. Toggle the brush and click terrain, or press DROP JAMMER.
         </div>
       )}
@@ -644,17 +644,17 @@ function ThreatLog({ threats }: { threats: ThreatEvent[] }) {
   return (
     <div className="hud-scroll max-h-[148px] space-y-1.5 overflow-y-auto pr-1">
       {list.length === 0 && (
-        <div className="font-mono text-[9px] tracking-wider text-slate-500">NO THREATS LOGGED</div>
+        <div className="font-mono text-[9px] tracking-wider text-black">NO THREATS LOGGED</div>
       )}
       {list.map((t) => {
         const color =
           t.severity === 'critical'
-            ? 'border-alert/70 text-red-200'
+            ? 'border-alert/70 text-red-700'
             : t.severity === 'warn'
-              ? 'border-warn/60 text-amber-200'
+              ? 'border-warn/60 text-amber-800'
               : t.severity === 'success'
                 ? 'border-astra/50 text-astra'
-                : 'border-slate-600/60 text-slate-300';
+                : 'border-slate-600/60 text-black';
         return (
           <div
             key={t.id}
@@ -662,9 +662,9 @@ function ThreatLog({ threats }: { threats: ThreatEvent[] }) {
           >
             <div className="flex items-center justify-between gap-2 font-mono text-[9px] tracking-[0.08em]">
               <span className="font-semibold">{t.title}</span>
-              <span className="shrink-0 text-slate-500">T+{fmtClock(t.time)}</span>
+              <span className="shrink-0 text-black">T+{fmtClock(t.time)}</span>
             </div>
-            <div className="mt-0.5 text-[10px] leading-snug text-slate-400">{t.detail}</div>
+            <div className="mt-0.5 text-[10px] leading-snug text-black">{t.detail}</div>
           </div>
         );
       })}
@@ -706,7 +706,7 @@ function RightPanel({
         <div className="flex items-center gap-2">
           <Activity size={15} className="text-astra" />
           <div>
-            <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-slate-100">
+            <div className="font-mono text-[11px] font-semibold tracking-[0.16em] text-black">
               FUSION &amp; EW TELEMETRY
             </div>
             <div className="hud-label mt-0.5">
@@ -717,7 +717,7 @@ function RightPanel({
         <button
           type="button"
           onClick={onClose}
-          className="rounded-md p-1 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+          className="rounded-md p-1 text-black transition hover:bg-slate-800 hover:text-black"
           title="Collapse telemetry panel"
         >
           <ChevronRight size={15} />
@@ -798,7 +798,7 @@ function BottomBar({
       </button>
 
       <div className="flex w-[124px] flex-col px-1">
-        <div className="flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-slate-400">
+        <div className="flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-black">
           <span>TIME SCALE</span>
           <span className="font-semibold text-astra">×{snap.timeScale.toFixed(1)}</span>
         </div>

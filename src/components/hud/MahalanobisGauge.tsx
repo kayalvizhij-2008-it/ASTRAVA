@@ -18,7 +18,7 @@ export function MahalanobisGauge({ vehicle }: { vehicle: VehicleSnapshot }) {
           <div className="hud-label">MAHALANOBIS DISTANCE</div>
           <div
             className={`font-mono text-[26px] font-semibold leading-tight ${
-              over ? 'animate-blink text-alert' : denied ? 'text-slate-500' : 'text-astra'
+              over ? 'animate-blink text-alert' : denied ? 'text-black' : 'text-astra'
             }`}
           >
             {sigmaValid ? sigma.toFixed(1) : '—'}
@@ -28,9 +28,9 @@ export function MahalanobisGauge({ vehicle }: { vehicle: VehicleSnapshot }) {
         <div
           className={`flex items-center gap-1.5 rounded-md border px-2 py-1 font-mono text-[9.5px] tracking-wider ${
             over
-              ? 'border-alert/70 bg-alert/15 text-red-200'
+              ? 'border-alert/70 bg-alert/15 text-red-700'
               : denied
-                ? 'border-warn/50 bg-warn/10 text-amber-200'
+                ? 'border-warn/50 bg-warn/10 text-amber-800'
                 : 'border-astra/40 bg-astra/10 text-astra'
           }`}
         >
@@ -57,9 +57,9 @@ export function MahalanobisGauge({ vehicle }: { vehicle: VehicleSnapshot }) {
           style={{ left: `${gatePct}%` }}
         />
       </div>
-      <div className="mt-1 flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-slate-500">
+      <div className="mt-1 flex justify-between font-mono text-[8.5px] tracking-[0.1em] text-black">
         <span>0σ</span>
-        <span className="text-amber-300">GATE 18σ</span>
+        <span className="text-amber-800">GATE 18σ</span>
         <span>24σ+</span>
       </div>
 
@@ -69,7 +69,7 @@ export function MahalanobisGauge({ vehicle }: { vehicle: VehicleSnapshot }) {
             ? 'animate-pulseAlert border-alert/60 bg-alert/10 text-red-100'
             : denied
               ? 'border-warn/40 bg-warn/[0.07] text-amber-100/90'
-              : 'border-slate-700/60 bg-slate-950/40 text-slate-400'
+              : 'border-slate-700/60 bg-slate-950/40 text-black'
         }`}
       >
         {over

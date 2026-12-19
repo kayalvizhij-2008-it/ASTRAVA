@@ -43,7 +43,7 @@ export function DriftChart({ data }: { data: ChartPoint[] }) {
             key={s.key}
             className="rounded-md border border-slate-700/50 bg-slate-950/40 px-1.5 py-1"
           >
-            <div className="flex items-center gap-1 whitespace-nowrap font-mono text-[8.5px] tracking-[0.08em] text-slate-400">
+            <div className="flex items-center gap-1 whitespace-nowrap font-mono text-[8.5px] tracking-[0.08em] text-black">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: s.color }} />
               {s.label}
             </div>
@@ -182,7 +182,7 @@ export function DriftChart({ data }: { data: ChartPoint[] }) {
           NOW
         </text>
       </svg>
-      <div className="mt-0.5 text-right font-mono text-[8.5px] tracking-[0.12em] text-slate-500">
+      <div className="mt-0.5 text-right font-mono text-[8.5px] tracking-[0.12em] text-black">
         LOG SCALE · METRES ERROR
       </div>
     </div>
